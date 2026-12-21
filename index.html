@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4A1025" />
+  <meta name="description" content="A personal romantic anniversary experience made with love by Kanak for Trapti." />
+  <title>Forever With Trapti — From Kanak, With Love</title>
+
+  <!-- Custom Heart Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFB3C6'/%3E%3Cstop offset='50%25' stop-color='%23C9184A'/%3E%3Cstop offset='100%25' stop-color='%234A1025'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%232A0714'/%3E%3Cpath d='M32 52C32 52 10 38.6 10 22.8C10 15.8 15.4 11 21.8 11C26.2 11 29.8 13.6 32 17.4C34.2 13.6 37.8 11 42.2 11C48.6 11 54 15.8 54 22.8C54 38.6 32 52 32 52Z' fill='url(%23g)' stroke='%23D4A373' stroke-width='1.5'/%3E%3C/svg%3E"
+  />
+
+  <!-- Elegant Editorial Serif & Modern Sans-Serif (graceful offline system fallbacks included) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Shared Inline SVG Gradients & Symbols -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="heart-grad-main" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#FFD1DC" />
+        <stop offset="32%" stop-color="#FF5C8A" />
+        <stop offset="68%" stop-color="#C9184A" />
+        <stop offset="100%" stop-color="#5C102C" />
+      </linearGradient>
+      <radialGradient id="heart-inner-glow" cx="35%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#FFF0F3" stop-opacity="0.95" />
+        <stop offset="35%" stop-color="#FFB3C6" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#C9184A" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="rose-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F1D4B4" />
+        <stop offset="50%" stop-color="#D4A373" />
+        <stop offset="100%" stop-color="#A67448" />
+      </linearGradient>
+      <linearGradient id="seal-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#D82A5C" />
+        <stop offset="55%" stop-color="#8B1237" />
+        <stop offset="100%" stop-color="#4A1025" />
+      </linearGradient>
+      <symbol id="icon-heart" viewBox="0 0 64 64">
+        <path d="M32 56C32 56 7 40.5 7 22.8C7 14.3 13.7 8 21.5 8C26.4 8 30.2 10.7 32 14.8C33.8 10.7 37.6 8 42.5 8C50.3 8 57 14.3 57 22.8C57 40.5 32 56 32 56Z" />
+      </symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Subtle Velvet Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Global Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient Particle & Starlight Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Rose Petals Layer -->
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+  <!-- Burst FX Layer (for heart clicks & opening shockwave) -->
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <!-- Floating Optional Music Toggle (OFF by default, never autoplays) -->
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggle"
+    aria-pressed="false"
+    aria-label="Play gentle background melody"
+    title="Toggle romantic melody"
+  >
+    <span class="music-toggle__icon" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
+    <span class="music-toggle__label" id="musicLabel">Music Off</span>
+  </button>
+
+  <!-- =====================================================================
+       SECTION 1: FULL-SCREEN OPENING EXPERIENCE
+       ===================================================================== -->
+  <section
+    class="opening-screen"
+    id="openingScreen"
+    aria-label="Opening Surprise"
+  >
+    <div class="opening-screen__glow" aria-hidden="true"></div>
+    <div class="opening-screen__rings" aria-hidden="true">
+      <span class="opening-ring opening-ring--1"></span>
+      <span class="opening-ring opening-ring--2"></span>
+      <span class="opening-ring opening-ring--3"></span>
+    </div>
+
+    <div class="opening-content">
+      <p class="opening-eyebrow">A Private Keepsake</p>
+
+      <h2 class="opening-title">Hey Trapti... <span class="emoji-heart" aria-hidden="true">❤️</span></h2>
+
+      <p class="opening-subtitle">
+        Someone has created something special just for you.
+      </p>
+
+      <!-- Large Animated Glowing Centerpiece Heart -->
+      <div class="opening-heart-stage" aria-hidden="true">
+        <div class="opening-heart-halo"></div>
+        <div class="opening-heart-orbit">
+          <svg class="orbit-sparkle orbit-sparkle--1" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+          <svg class="orbit-sparkle orbit-sparkle--2" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+          <svg class="orbit-sparkle orbit-sparkle--3" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+        </div>
+        <div class="opening-heart-wrapper" id="openingHeart">
+          <svg class="sculpted-heart" viewBox="0 0 64 64">
+            <use href="#icon-heart" fill="url(#heart-grad-main)" stroke="url(#rose-gold-grad)" stroke-width="0.9" />
+            <use href="#icon-heart" fill="url(#heart-inner-glow)" />
+            <path class="heart-sheen" d="M22 15C16.5 15.2 12.2 19 12.5 24.8C12.7 27.6 13.7 30 14.8 31.8" fill="none" stroke="#FFF0F3" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary opening-btn" id="openSurpriseBtn">
+        <span class="btn-primary__shine" aria-hidden="true"></span>
+        <span class="btn-primary__text">Open Your Surprise <span aria-hidden="true">💌</span></span>
+      </button>
+
+      <p class="opening-hint">Take a quiet moment, just for you.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN WEBSITE EXPERIENCE
+       ===================================================================== -->
+  <main class="site-main" id="siteMain" tabindex="-1">
+
+    <!-- ===================================================================
+         SECTION 2: HERO SECTION
+         =================================================================== -->
+    <section class="section hero" id="hero" aria-labelledby="heroHeading">
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--1"></div>
+        <div class="ambient-orb ambient-orb--2"></div>
+        <div class="ambient-orb ambient-orb--3"></div>
+      </div>
+
+      <div class="hero__floating-hearts" aria-hidden="true">
+        <svg class="bg-heart bg-heart--1" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+        <svg class="bg-heart bg-heart--2" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+        <svg class="bg-heart bg-heart--3" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+        <svg class="bg-heart bg-heart--4" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+        <svg class="bg-heart bg-heart--5" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__layout">
+          <div class="hero__copy">
+            <div class="eyebrow hero-anim hero-anim--1">
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Forever &amp; Always</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+            </div>
+
+            <h1 class="hero__title hero-anim hero-anim--2" id="heroHeading" tabindex="-1">
+              Happy Anniversary, <span class="hero__name">Trapti</span> <span class="emoji-heart" aria-hidden="true">❤️</span>
+            </h1>
+
+            <p class="hero__byline hero-anim hero-anim--3">
+              From Kanak, With Love.
+            </p>
+
+            <div class="ornament-divider hero-anim hero-anim--3" aria-hidden="true">
+              <span class="ornament-divider__line"></span>
+              <svg class="ornament-divider__heart" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+              <span class="ornament-divider__line"></span>
+            </div>
+
+            <p class="hero__quote hero-anim hero-anim--4">
+              “Some people make life beautiful just by being a part of it. For me, that person is you.”
+            </p>
+
+            <div class="hero__actions hero-anim hero-anim--5">
+              <a href="#letter" class="btn-primary hero__cta" id="heroMoreBtn">
+                <span class="btn-primary__shine" aria-hidden="true"></span>
+                <span class="btn-primary__text">There’s More For You <span class="arrow-bounce" aria-hidden="true">↓</span></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pure CSS Blooming Rose Beside the Heading -->
+          <div class="hero__rose-stage hero-anim hero-anim--3" aria-hidden="true">
+            <div class="rose-halo"></div>
+            <div class="css-rose css-rose--hero" data-rose>
+              <div class="rose-sparkles">
+                <span class="rose-spark rose-spark--1"></span>
+                <span class="rose-spark rose-spark--2"></span>
+                <span class="rose-spark rose-spark--3"></span>
+                <span class="rose-spark rose-spark--4"></span>
+              </div>
+              <div class="rose-stem">
+                <div class="rose-leaf rose-leaf--left"></div>
+                <div class="rose-leaf rose-leaf--right"></div>
+                <div class="rose-thorn rose-thorn--1"></div>
+                <div class="rose-thorn rose-thorn--2"></div>
+              </div>
+              <div class="rose-calyx"></div>
+              <div class="rose-head">
+                <div class="rose-petal rose-petal--outer rose-petal--o1"></div>
+                <div class="rose-petal rose-petal--outer rose-petal--o2"></div>
+                <div class="rose-petal rose-petal--outer rose-petal--o3"></div>
+                <div class="rose-petal rose-petal--outer rose-petal--o4"></div>
+                <div class="rose-petal rose-petal--outer rose-petal--o5"></div>
+                <div class="rose-petal rose-petal--outer rose-petal--o6"></div>
+                <div class="rose-petal rose-petal--mid rose-petal--m1"></div>
+                <div class="rose-petal rose-petal--mid rose-petal--m2"></div>
+                <div class="rose-petal rose-petal--mid rose-petal--m3"></div>
+                <div class="rose-petal rose-petal--mid rose-petal--m4"></div>
+                <div class="rose-petal rose-petal--mid rose-petal--m5"></div>
+                <div class="rose-petal rose-petal--inner rose-petal--i1"></div>
+                <div class="rose-petal rose-petal--inner rose-petal--i2"></div>
+                <div class="rose-petal rose-petal--inner rose-petal--i3"></div>
+                <div class="rose-petal rose-petal--inner rose-petal--i4"></div>
+                <div class="rose-core"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curved SVG Wave Divider -> Soft Pink Letter Section -->
+      <div class="section-wave section-wave--bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,48 C280,120 560,0 860,64 C1120,118 1300,48 1440,32 L1440,120 L0,120 Z" fill="#FFF0F3" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: PERSONAL LOVE LETTER (SOFT PINK / CREAM CHAPTER)
+         =================================================================== -->
+    <section class="section section--cream letter-section" id="letter" aria-labelledby="letterHeading">
+      <div class="cream-bokeh" aria-hidden="true">
+        <span class="bokeh-dot bokeh-dot--1"></span>
+        <span class="bokeh-dot bokeh-dot--2"></span>
+        <span class="bokeh-dot bokeh-dot--3"></span>
+      </div>
+
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Sealed With Affection</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title section-title--dark" id="letterHeading">
+            A Little Letter For You <span aria-hidden="true">💌</span>
+          </h2>
+          <p class="section-subtitle section-subtitle--dark" id="envelopeHint">
+            Tap the envelope to break the seal and read what’s inside.
+          </p>
+        </header>
+
+        <!-- Interactive Envelope & Unfolding Letter -->
+        <div class="envelope-stage reveal" id="envelopeStage">
+          <button
+            type="button"
+            class="envelope-wrapper"
+            id="envelopeBtn"
+            aria-expanded="false"
+            aria-controls="letterPaper"
+            aria-label="Open love letter envelope from Kanak"
+          >
+            <div class="envelope" id="envelope">
+              <!-- Envelope Interior Backing -->
+              <div class="envelope__back"></div>
+
+              <!-- Inner Peeking Letter Preview -->
+              <div class="envelope__peek" aria-hidden="true">
+                <span class="envelope__peek-line"></span>
+                <span class="envelope__peek-line envelope__peek-line--short"></span>
+                <span class="envelope__peek-line envelope__peek-line--mid"></span>
+              </div>
+
+              <!-- Side & Bottom Folds -->
+              <div class="envelope__fold envelope__fold--left" aria-hidden="true"></div>
+              <div class="envelope__fold envelope__fold--right" aria-hidden="true"></div>
+              <div class="envelope__fold envelope__fold--bottom" aria-hidden="true">
+                <span class="envelope__monogram">K &amp; T</span>
+              </div>
+
+              <!-- 3D Top Flap -->
+              <div class="envelope__flap" aria-hidden="true">
+                <div class="envelope__flap-inner"></div>
+              </div>
+
+              <!-- Wax Seal -->
+              <div class="wax-seal" id="waxSeal" aria-hidden="true">
+                <svg class="wax-seal__svg" viewBox="0 0 80 80">
+                  <path d="M40 4 C49 3 56 8 63 13 C71 19 76 28 76 39 C76 50 70 60 61 67 C53 74 44 77 35 76 C24 75 15 69 9 59 C3 49 3 37 7 27 C12 16 20 8 30 5 C33 4 37 4 40 4 Z" fill="url(#seal-grad)" />
+                  <circle cx="40" cy="40" r="24" fill="none" stroke="url(#rose-gold-grad)" stroke-width="1.3" opacity="0.85" />
+                  <use href="#icon-heart" x="24" y="24" width="32" height="32" fill="#FFF0F3" opacity="0.92" />
+                </svg>
+              </div>
+            </div>
+            <span class="envelope-prompt" id="envelopePrompt">Tap to open</span>
+          </button>
+
+          <!-- Smoothly Unfolding Letter Parchment -->
+          <article
+            class="letter-paper"
+            id="letterPaper"
+            aria-hidden="true"
+          >
+            <div class="letter-paper__frame">
+              <span class="corner-filigree corner-filigree--tl" aria-hidden="true"></span>
+              <span class="corner-filigree corner-filigree--tr" aria-hidden="true"></span>
+              <span class="corner-filigree corner-filigree--bl" aria-hidden="true"></span>
+              <span class="corner-filigree corner-filigree--br" aria-hidden="true"></span>
+
+              <div class="letter-paper__header">
+                <svg class="letter-paper__emblem" viewBox="0 0 64 64" aria-hidden="true">
+                  <use href="#icon-heart" fill="#C9184A" />
+                </svg>
+                <span class="letter-paper__tag">For My Dearest</span>
+              </div>
+
+              <div class="letter-paper__body">
+                <p class="letter-salutation">Dear Trapti,</p>
+
+                <p class="letter-line">
+                  I may not always find the perfect words to express my feelings, but today I want to tell you how special you are to me.
+                </p>
+
+                <p class="letter-line">
+                  Every little conversation, every smile and every moment we share means more than you know.<br />
+                  You bring happiness into my life in ways I cannot fully explain.
+                </p>
+
+                <p class="letter-line">
+                  Thank you for being yourself, for making beautiful memories with me and for being such an important part of my life.
+                </p>
+
+                <p class="letter-line">
+                  I hope we keep smiling, growing and making countless beautiful memories together.
+                </p>
+
+                <p class="letter-line letter-line--highlight">
+                  Happy Anniversary, Trapti!
+                </p>
+
+                <div class="letter-signature">
+                  <p class="letter-signature__lead">With lots of love,</p>
+                  <p class="letter-signature__name">Kanak <span aria-hidden="true">❤️</span></p>
+                </div>
+              </div>
+
+              <div class="letter-paper__actions">
+                <button type="button" class="btn-subtle" id="foldLetterBtn">
+                  Fold Envelope <span aria-hidden="true">↑</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Curved Divider -> Deep Burgundy Special Section -->
+      <div class="section-wave section-wave--bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,26 C320,118 680,8 1040,76 C1220,110 1350,74 1440,56 L1440,120 L0,120 Z" fill="#2E0817" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: WHY YOU ARE SPECIAL (6 GLASSMORPHISM CARDS)
+         =================================================================== -->
+    <section class="section section--burgundy special-section" id="special" aria-labelledby="specialHeading">
+      <div class="ambient-orb ambient-orb--special-1" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--special-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Six Little Reasons</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title" id="specialHeading">
+            Why You Are Special
+          </h2>
+          <p class="section-subtitle">
+            Tap any card to softly unveil what makes you unforgettable.
+          </p>
+        </header>
+
+        <div class="special-grid" id="specialGrid">
+          <!-- Card 1 -->
+          <button type="button" class="special-card special-card--1 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">01</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="18" stroke="url(#rose-gold-grad)" stroke-width="1.3" opacity="0.6" />
+                <path d="M16 27C18.2 31.4 29.8 31.4 32 27" stroke="#FFB3C6" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="18" cy="19.5" r="1.6" fill="#FFF0F3" />
+                <circle cx="30" cy="19.5" r="1.6" fill="#FFF0F3" />
+                <path d="M36 10L37 13L40 14L37 15L36 18L35 15L32 14L35 13L36 10Z" fill="#D4A373" />
+              </svg>
+            </span>
+            <span class="special-card__title">Your Beautiful Smile <span aria-hidden="true">❤️</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                The way a single smile from you instantly turns an ordinary day into my favorite memory.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+
+          <!-- Card 2 -->
+          <button type="button" class="special-card special-card--2 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">02</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 38V24" stroke="#D4A373" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M24 25C15 25 13 16 17 10C20 13 22 15 24 12C26 15 28 13 31 10C35 16 33 25 24 25Z" stroke="#FFB3C6" stroke-width="1.8" stroke-linejoin="round" fill="rgba(201,24,74,0.22)" />
+                <path d="M24 33C20 33 17.5 31 16.5 28.5" stroke="#D4A373" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M24 33C28 33 30.5 31 31.5 28.5" stroke="#D4A373" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="special-card__title">Your Kind Heart <span aria-hidden="true">🌷</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                Your gentle warmth and the effortless way you care make everyone around you feel truly seen.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+
+          <!-- Card 3 -->
+          <button type="button" class="special-card special-card--3 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">03</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 7L27.2 19.8L40 23L27.2 26.2L24 39L20.8 26.2L8 23L20.8 19.8L24 7Z" stroke="url(#rose-gold-grad)" stroke-width="1.7" fill="rgba(255,179,198,0.18)" />
+                <circle cx="36" cy="12" r="2" fill="#FFF0F3" />
+                <circle cx="12" cy="34" r="1.6" fill="#FFB3C6" />
+              </svg>
+            </span>
+            <span class="special-card__title">The Happiness You Bring <span aria-hidden="true">✨</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                Somehow everything feels lighter, brighter, and infinitely more joyful whenever you are near.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+
+          <!-- Card 4 -->
+          <button type="button" class="special-card special-card--4 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">04</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M10 17C10 13.7 12.7 11 16 11H32C35.3 11 38 13.7 38 17V27C38 30.3 35.3 33 32 33H21L14 39V33H16C12.7 33 10 30.3 10 27V17Z" stroke="#FFB3C6" stroke-width="1.7" fill="rgba(201,24,74,0.18)" />
+                <use href="#icon-heart" x="18" y="15.5" width="12" height="12" fill="#FFF0F3" />
+              </svg>
+            </span>
+            <span class="special-card__title">Every Conversation With You <span aria-hidden="true">💗</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                Whether we talk for five minutes or lose track of hours, talking to you is always the best part of my day.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+
+          <!-- Card 5 -->
+          <button type="button" class="special-card special-card--5 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">05</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="19" cy="24" r="10" stroke="url(#rose-gold-grad)" stroke-width="1.6" />
+                <circle cx="29" cy="24" r="10" stroke="#FFB3C6" stroke-width="1.6" />
+                <use href="#icon-heart" x="20" y="20" width="8" height="8" fill="#FFF0F3" />
+              </svg>
+            </span>
+            <span class="special-card__title">Our Little Moments <span aria-hidden="true">🥹</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                It’s never only the grand days — it’s the quiet laughs and small shared moments that stay in my heart longest.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+
+          <!-- Card 6 -->
+          <button type="button" class="special-card special-card--6 reveal" aria-expanded="false">
+            <span class="special-card__glow" aria-hidden="true"></span>
+            <span class="special-card__index" aria-hidden="true">06</span>
+            <span class="special-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="17" stroke="url(#rose-gold-grad)" stroke-width="1.2" stroke-dasharray="3 4" />
+                <use href="#icon-heart" x="12" y="13" width="24" height="24" fill="url(#heart-grad-main)" stroke="#FFF0F3" stroke-width="1.2" />
+              </svg>
+            </span>
+            <span class="special-card__title">Simply Being You <span aria-hidden="true">❤️</span></span>
+            <span class="special-card__reveal">
+              <span class="special-card__message">
+                You never have to try to be extraordinary. Just being completely, wonderfully yourself is more than enough.
+              </span>
+            </span>
+            <span class="special-card__cue" aria-hidden="true">Tap to reveal</span>
+          </button>
+        </div>
+
+        <div class="special-footer reveal">
+          <button type="button" class="btn-outline" id="toggleAllCardsBtn">
+            Reveal All Notes ✨
+          </button>
+        </div>
+      </div>
+
+      <!-- Curved Divider -> Soft Pink Timeline Section -->
+      <div class="section-wave section-wave--bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,70 C240,8 560,120 880,44 C1140,-10 1320,62 1440,36 L1440,120 L0,120 Z" fill="#FFE6EC" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: A TIMELINE OF LOVE
+         =================================================================== -->
+    <section class="section section--blush timeline-section" id="timeline" aria-labelledby="timelineHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>A Timeline of Love</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title section-title--dark" id="timelineHeading">
+            Every Little Moment Matters <span aria-hidden="true">❤️</span>
+          </h2>
+        </header>
+
+        <div class="timeline" id="loveTimeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__rail-fill" id="timelineFill">
+              <span class="timeline__beacon"></span>
+            </div>
+          </div>
+
+          <article class="timeline__item timeline__item--left reveal">
+            <div class="timeline__node" aria-hidden="true">
+              <span class="timeline__numeral">I</span>
+            </div>
+            <div class="timeline__card">
+              <span class="timeline__chapter">Chapter One</span>
+              <h3 class="timeline__title">The Beginning</h3>
+              <p class="timeline__text">Every beautiful story starts somewhere.</p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--right reveal">
+            <div class="timeline__node" aria-hidden="true">
+              <span class="timeline__numeral">II</span>
+            </div>
+            <div class="timeline__card">
+              <span class="timeline__chapter">Chapter Two</span>
+              <h3 class="timeline__title">Getting Closer</h3>
+              <p class="timeline__text">Little conversations becoming special.</p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--left reveal">
+            <div class="timeline__node" aria-hidden="true">
+              <span class="timeline__numeral">III</span>
+            </div>
+            <div class="timeline__card">
+              <span class="timeline__chapter">Chapter Three</span>
+              <h3 class="timeline__title">Beautiful Memories</h3>
+              <p class="timeline__text">Moments worth remembering.</p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--right reveal">
+            <div class="timeline__node timeline__node--featured" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="18" height="18"><use href="#icon-heart" fill="#FFF0F3" /></svg>
+            </div>
+            <div class="timeline__card timeline__card--featured">
+              <span class="timeline__chapter">This Chapter</span>
+              <h3 class="timeline__title">Today</h3>
+              <p class="timeline__text">Celebrating another beautiful chapter together.</p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--left reveal">
+            <div class="timeline__node" aria-hidden="true">
+              <span class="timeline__numeral">∞</span>
+            </div>
+            <div class="timeline__card">
+              <span class="timeline__chapter">Still Unfolding</span>
+              <h3 class="timeline__title">Tomorrow</h3>
+              <p class="timeline__text">More memories waiting to be created.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Curved Divider -> Heart Surprise Deep Burgundy -->
+      <div class="section-wave section-wave--bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,44 C360,126 760,-6 1120,66 C1280,98 1380,62 1440,42 L1440,120 L0,120 Z" fill="#3B0B1D" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6: INTERACTIVE HEART SURPRISE
+         =================================================================== -->
+    <section class="section section--wine heart-surprise" id="heart-surprise" aria-labelledby="heartSurpriseHeading">
+      <div class="heart-surprise__radial" id="heartAura" aria-hidden="true"></div>
+
+      <div class="container heart-surprise__container">
+        <header class="section-header reveal">
+          <p class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Interactive Surprise</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title heart-surprise__heading" id="heartSurpriseHeading">
+            Trapti, can you feel how special you are? <span class="emoji-heart" aria-hidden="true">❤️</span>
+          </h2>
+        </header>
+
+        <div class="surprise-stage reveal">
+          <button
+            type="button"
+            class="interactive-heart-btn"
+            id="interactiveHeart"
+            aria-label="Tap heart for a romantic message"
+          >
+            <span class="pulse-ring pulse-ring--1" aria-hidden="true"></span>
+            <span class="pulse-ring pulse-ring--2" aria-hidden="true"></span>
+            <span class="interactive-heart-halo" aria-hidden="true"></span>
+            <svg class="interactive-heart-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <use href="#icon-heart" fill="url(#heart-grad-main)" stroke="url(#rose-gold-grad)" stroke-width="0.95" />
+              <use href="#icon-heart" fill="url(#heart-inner-glow)" />
+              <path d="M21 15C15.8 15.6 12.1 19.6 12.6 25C12.8 27.6 13.7 29.8 14.9 31.6" fill="none" stroke="#FFF0F3" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+            </svg>
+          </button>
+
+          <button type="button" class="btn-primary tap-heart-btn" id="tapHeartBtn">
+            <span class="btn-primary__shine" aria-hidden="true"></span>
+            <span class="btn-primary__text">Tap My Heart</span>
+          </button>
+
+          <!-- Random Non-Repeating Message Card -->
+          <div class="surprise-message-box" id="surpriseMessageBox" aria-live="polite" aria-atomic="true">
+            <span class="surprise-message__counter" id="surpriseCounter" hidden>Note 1 of 10</span>
+            <p class="surprise-message__text" id="surpriseMessageText">
+              Tap the glowing heart above to reveal a sweet note written just for you.
+            </p>
+            <div class="surprise-message__ornament" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 64 64" width="12" height="12"><use href="#icon-heart" fill="#D4A373" /></svg>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7: DRAMATIC FULL-SCREEN FINAL SURPRISE
+         =================================================================== -->
+    <section class="section final-surprise" id="final-surprise" aria-labelledby="finalHeading">
+      <div class="final-surprise__backdrop" aria-hidden="true">
+        <div class="final-glow final-glow--center"></div>
+        <div class="final-glow final-glow--rose"></div>
+      </div>
+
+      <div class="final-petals" id="finalPetals" aria-hidden="true"></div>
+
+      <div class="container final-surprise__container">
+        <div class="final-card" id="finalCard">
+          <p class="final-lead" id="finalHeading">One Last Thing, Trapti...</p>
+
+          <div class="final-reveal-group">
+            <div class="ornament-divider ornament-divider--final" aria-hidden="true">
+              <span class="ornament-divider__line"></span>
+              <svg class="ornament-divider__heart" viewBox="0 0 64 64"><use href="#icon-heart" /></svg>
+              <span class="ornament-divider__line"></span>
+            </div>
+
+            <blockquote class="final-quote">
+              <p>
+                If I could choose one thing to keep making beautiful memories with, it would always be you.
+              </p>
+              <p>
+                Thank you for being part of my story.
+              </p>
+              <p class="final-quote__anniversary">
+                Happy Anniversary, Trapti! <span aria-hidden="true">❤️</span>
+              </p>
+            </blockquote>
+
+            <div class="final-signature">
+              <p class="final-signature__lead">Forever With Love,</p>
+              <p class="final-signature__name">Kanak.</p>
+            </div>
+
+            <!-- Finale CSS Blooming Rose + Glowing Heart Duo -->
+            <div class="final-emblems" aria-hidden="true">
+              <div class="css-rose css-rose--final" data-rose>
+                <div class="rose-stem">
+                  <div class="rose-leaf rose-leaf--left"></div>
+                  <div class="rose-leaf rose-leaf--right"></div>
+                </div>
+                <div class="rose-calyx"></div>
+                <div class="rose-head">
+                  <div class="rose-petal rose-petal--outer rose-petal--o1"></div>
+                  <div class="rose-petal rose-petal--outer rose-petal--o2"></div>
+                  <div class="rose-petal rose-petal--outer rose-petal--o3"></div>
+                  <div class="rose-petal rose-petal--outer rose-petal--o4"></div>
+                  <div class="rose-petal rose-petal--outer rose-petal--o5"></div>
+                  <div class="rose-petal rose-petal--outer rose-petal--o6"></div>
+                  <div class="rose-petal rose-petal--mid rose-petal--m1"></div>
+                  <div class="rose-petal rose-petal--mid rose-petal--m2"></div>
+                  <div class="rose-petal rose-petal--mid rose-petal--m3"></div>
+                  <div class="rose-petal rose-petal--mid rose-petal--m4"></div>
+                  <div class="rose-petal rose-petal--mid rose-petal--m5"></div>
+                  <div class="rose-petal rose-petal--inner rose-petal--i1"></div>
+                  <div class="rose-petal rose-petal--inner rose-petal--i2"></div>
+                  <div class="rose-petal rose-petal--inner rose-petal--i3"></div>
+                  <div class="rose-petal rose-petal--inner rose-petal--i4"></div>
+                  <div class="rose-core"></div>
+                </div>
+              </div>
+
+              <span class="final-emblems__plus"></span>
+
+              <div class="final-heart-glow">
+                <div class="final-heart-halo"></div>
+                <svg class="final-heart-svg" viewBox="0 0 64 64">
+                  <use href="#icon-heart" fill="url(#heart-grad-main)" stroke="url(#rose-gold-grad)" stroke-width="1" />
+                  <use href="#icon-heart" fill="url(#heart-inner-glow)" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SECTION 8: MINIMAL ELEGANT FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__line" aria-hidden="true"></div>
+      <p class="site-footer__credit">
+        Made with <span class="emoji-heart" aria-hidden="true">❤️</span> by Kanak, especially for Trapti.
+      </p>
+      <p class="site-footer__tagline">
+        One special day. Countless beautiful memories.
+      </p>
+      <button type="button" class="btn-outline btn-replay" id="replayBtn">
+        <span aria-hidden="true">↺</span> Replay Our Surprise
+      </button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
